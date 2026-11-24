@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Платформа найма ClientCo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --card:#171717; --line:#262626; --muted:#a3a3a3; --ink:#fafafa; --ink-soft:#d4d4d4;
+  --ember:#e7000b;
+  --font:'Geist','Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-card:24px; --r-btn:18px; --r-nest:10px; --r-sm:6px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --dur-instant:100ms; --dur-fast:160ms;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:var(--font);font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;background:var(--bg);overflow:hidden}
+
+/* ---------- slides ---------- */
+.slide{position:absolute;inset:0;padding:84px 80px 110px;display:none}
+.slide.on{display:block}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+.display{font-size:92px;line-height:1.04;letter-spacing:-0.05em}
+h2{font-size:56px;line-height:1.08;letter-spacing:-0.045em;max-width:1100px}
+.lead{font-size:26px;line-height:1.5;color:var(--muted);max-width:760px;text-wrap:pretty}
+p{text-wrap:pretty}
+.badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 16px;border-radius:18px;font-size:15px;font-weight:500;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.badge.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge.soft{background:#262626;border-color:transparent;font-size:13px;height:28px;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 0 0 1px rgba(255,255,255,.02)}
+.ico{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- backgrounds ---------- */
+.bgw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bgw .bg{position:absolute;inset:-2%;background-size:cover;background-repeat:no-repeat;transform-origin:30% 60%}
+.bg.apron{background-image:url(img/apron.jpg)}
+.bg.terminal{background-image:url(img/terminal.jpg)}
+.bg.runway{background-image:url(img/runway.jpg)}
+.bg.takeoff{background-image:url(img/takeoff.jpg)}
+.bgw .scrim{position:absolute;inset:0;background:rgba(6,12,28,.7)}
+#s1 .scrim{background:rgba(6,12,28,.38)}
+#s10 .scrim{background:rgba(6,12,28,.5)}
+#s1 .bg{background-position:center}
+#s2 .bg{background-position:center}
+#s3 .bg{background-position:center}
+#s4 .bg{background-position:80% 50%}
+#s5 .bg{background-position:center}
+#s6 .bg{background-position:85% 50%}
+#s7 .bg{background-position:20% 50%}
+#s8 .bg{background-position:70% 50%}
+#s9 .bg{background-position:25% 50%}
+#s10 .bg{background-position:center}
+/* ---------- slide 1 ---------- */
+#s1 .lead{margin-top:36px}
+#s1 .badge{margin-bottom:40px}
+#s1 .copy{position:absolute;left:80px;top:180px;width:1100px}
+.arc{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.arc .base{stroke:#404040;stroke-width:2;stroke-dasharray:3 10;fill:none;stroke-linecap:round}
+.arc .trace{stroke:var(--ink);stroke-width:2.5;fill:none;stroke-linecap:round}
+.arc .pt{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.arc .ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.arc .lbl{font:500 15px var(--mono);fill:var(--muted);letter-spacing:.06em}
+#plane{color:var(--ink)}
+
+/* ---------- slide 2 ---------- */
+#s2 .pipe{position:absolute;left:80px;right:80px;top:330px;height:360px}
+#s2 .rail{position:absolute;left:124px;right:124px;top:50%;height:2px;background:var(--line);z-index:0}
+#s2 .rail i{position:absolute;inset:0;background:var(--ink);display:block;transform-origin:0 50%}
+#s2 .rail b{position:absolute;left:0;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(250,250,250,.12)}
+#s2 .steps{position:relative;z-index:1;display:flex;justify-content:space-between;height:100%;align-items:center}
+.step{width:248px;min-height:300px;padding:24px;display:flex;flex-direction:column;gap:14px;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.step .n{font:500 14px var(--mono);color:#737373;letter-spacing:.06em}
+.step .ic{width:52px;height:52px;border-radius:18px;background:#262626;display:grid;place-items:center;color:var(--muted);transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.step h3{font-size:24px;letter-spacing:-0.025em;margin-top:6px}
+.step p{font-size:17px;line-height:1.5;color:var(--muted)}
+.step.hot{border-color:#525252}
+.step.hot .ic{background:var(--ink);color:var(--bg)}
+
+/* ---------- slide 3 ---------- */
+#s3 .left{position:absolute;left:80px;top:180px;width:560px}
+ul.pts{list-style:none;margin-top:44px;display:grid;gap:18px}
+ul.pts li{display:flex;gap:14px;font-size:21px;line-height:1.45;color:var(--ink-soft)}
+ul.pts li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.win{position:absolute;overflow:hidden}
+#s3 .win{left:720px;top:150px;width:800px;height:620px}
+.win .bar{display:flex;align-items:center;gap:16px;height:64px;padding:0 24px;border-bottom:1px solid var(--line)}
+.win .dots{display:flex;gap:7px}.win .dots i{width:11px;height:11px;border-radius:50%;background:#333}
+.win .url{flex:1;height:34px;border-radius:18px;background:#0a0a0a;color:#8a8a8a;font:400 14px var(--mono);display:flex;align-items:center;padding:0 16px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:18px;background:#0a0a0a}
+.seg button{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:500;color:var(--muted);transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out);display:grid;place-items:center}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.site{padding:28px 32px}
+.site .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.site .brand{font-weight:600;font-size:20px;letter-spacing:-0.03em}
+.site h4{font-size:34px;letter-spacing:-0.04em;font-weight:600;margin-bottom:18px}
+.search{height:44px;border-radius:18px;background:#0a0a0a;color:#7a7a7a;font-size:15px;display:flex;align-items:center;padding:0 16px;margin-bottom:16px}
+.vrow{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 18px;border-radius:14px;border:1px solid transparent;font-size:19px;font-weight:500}
+.vrow+.vrow{margin-top:2px}
+.vrow.sel{background:#0a0a0a;border-color:var(--line)}
+.vrow .go{color:#737373;width:20px;height:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 18px;border-radius:18px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500}
+
+/* ---------- slide 4 ---------- */
+#s4 .left{position:absolute;left:80px;top:180px;width:640px}
+#s4 .checks{margin-top:44px;display:grid;gap:14px}
+.chk{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border-radius:var(--r-nest);border:1px solid var(--line);background:var(--card)}
+.chk .ic{width:44px;height:44px;border-radius:14px;background:#262626;display:grid;place-items:center;color:var(--ink);flex:none}
+.chk .ic svg{width:22px;height:22px}
+.chk b{display:block;font-size:19px;font-weight:600;letter-spacing:-0.02em;margin-bottom:2px}
+.chk span{font-size:16px;color:var(--muted);line-height:1.45}
+#s4 .mon{position:absolute;left:800px;top:150px;width:720px;padding:24px}
+.view{position:relative;height:330px;border-radius:var(--r-nest);background:#0a0a0a;border:1px solid var(--line);overflow:hidden}
+.view .c{position:absolute;width:44px;height:44px;border:3px solid var(--ink)}
+.view .c.tl{left:24px;top:24px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.view .c.tr{right:24px;top:24px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.view .c.bl{left:24px;bottom:24px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.view .c.br{right:24px;bottom:24px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.view .scan{position:absolute;left:24px;right:24px;top:24px;height:2px;background:var(--ink);opacity:.5}
+.view .live{position:absolute;left:24px;top:-0px}
+.live{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);letter-spacing:.08em;color:var(--ink)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 2.4s var(--ease-out) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(250,250,250,.5)}70%,100%{box-shadow:0 0 0 9px rgba(250,250,250,0)}}
+.view .tag{position:absolute;left:84px;top:36px}
+.view .tgt{position:absolute;left:50%;top:50%;width:150px;height:190px;margin:-100px 0 0 -75px;border:2px dashed #404040;border-radius:50% 50% 46% 46%/42% 42% 58% 58%}
+.log{margin-top:18px;display:grid;gap:8px;font:400 15px var(--mono)}
+.log div{display:flex;gap:16px;color:var(--ink-soft);padding:10px 14px;border-radius:var(--r-sm);background:#0a0a0a}
+.log div .t{color:#737373}
+.log div.err{color:var(--ember)}
+.log div.err .t{color:var(--ember);opacity:.7}
+.cap{font-size:13px;color:#737373;margin-top:12px}
+
+/* ---------- slide 5 ---------- */
+#s5 .grid{position:absolute;left:80px;right:80px;top:340px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tile{padding:22px;height:178px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.tile .n{font:500 14px var(--mono);color:#737373;display:flex;justify-content:space-between;align-items:center}
+.tile h3{font-size:21px;line-height:1.25;letter-spacing:-0.025em}
+.tile.hot{border-color:#525252;background:#1c1c1c}
+.tile .bar{height:3px;border-radius:2px;background:#262626;overflow:hidden;margin-top:14px}
+.tile .bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+.tile.hot .bar i{transform:scaleX(1);transition:transform 420ms var(--ease-out)}
+#s5 .note{position:absolute;left:80px;right:80px;bottom:112px;display:flex;gap:48px;font-size:19px;color:var(--muted)}
+#s5 .note b{color:var(--ink);font-weight:600}
+
+/* ---------- slide 6 ---------- */
+#s6 .app{position:absolute;left:80px;right:80px;top:210px;height:580px;display:grid;grid-template-columns:220px 1fr 340px;overflow:hidden}
+.side{background:#121212;border-right:1px solid var(--line);padding:22px 16px;display:grid;gap:4px;align-content:start}
+.side .logo{font-weight:600;letter-spacing:-0.03em;font-size:18px;padding:4px 12px 18px}
+.side .it{height:40px;display:flex;align-items:center;padding:0 12px;border-radius:14px;font-size:15px;font-weight:500;color:var(--muted)}
+.side .it.on{background:#262626;color:var(--ink)}
+.main{padding:22px 24px;min-width:0}
+.main .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.main .hd b{font-size:20px;letter-spacing:-0.03em}
+.trow{display:grid;grid-template-columns:1.5fr 1.2fr 130px;align-items:center;gap:16px;height:62px;border-bottom:1px solid var(--line);font-size:16px}
+.trow.h{height:36px;font:500 12px var(--font);letter-spacing:.05em;text-transform:uppercase;color:#737373}
+.trow .sc{display:flex;align-items:center;gap:12px}
+.trow .sc .bar{flex:1;height:8px;border-radius:4px;background:#262626;overflow:hidden}
+.trow .sc .bar i{display:block;height:100%;border-radius:4px;background:var(--ink);transform-origin:0 50%}
+.trow .sc em{font-style:normal;width:42px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.right{border-left:1px solid var(--line);padding:22px 24px;background:#121212}
+.right h4{font-size:18px;letter-spacing:-0.02em;margin-bottom:20px}
+.cmp{margin-bottom:22px}
+.cmp div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px;color:var(--ink-soft)}
+.cmp .bar{height:8px;border-radius:4px;background:#262626;overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:4px;background:var(--ink);transform-origin:0 50%}
+
+/* ---------- slide 7 ---------- */
+#s7 .g{position:absolute;left:80px;right:80px;top:320px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fc{padding:32px;display:flex;gap:24px;align-items:flex-start;min-height:200px}
+.fc .ic{width:60px;height:60px;border-radius:18px;background:#262626;display:grid;place-items:center;flex:none}
+.fc .ic svg{width:28px;height:28px}
+.fc h3{font-size:26px;letter-spacing:-0.03em;margin-bottom:10px}
+.fc p{font-size:19px;line-height:1.5;color:var(--muted)}
+
+/* ---------- slide 8 ---------- */
+#s8 .tar{position:absolute;left:80px;right:80px;top:230px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{padding:32px;display:flex;flex-direction:column;position:relative;height:540px}
+.plan .nm{font-size:30px;font-weight:600;letter-spacing:-0.04em;display:flex;align-items:center;gap:12px}
+.plan .pr{font-size:17px;color:var(--muted);margin:6px 0 24px}
+.plan ul{list-style:none;display:grid;gap:15px;font-size:19px;line-height:1.4;flex:1}
+.plan li{display:flex;gap:12px}
+.plan li svg{width:20px;height:20px;margin-top:3px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plan li .tk{stroke-dasharray:24;}
+.plan.pro{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan.pro .pr{color:#525252}
+.plan.pro .badge{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.plan.pro li{color:#171717}
+.plan .sep{height:1px;background:var(--line);margin:0 0 22px}
+.plan.pro .sep{background:#e5e5e5}
+
+/* ---------- slide 9 ---------- */
+#s9 .left{position:absolute;left:80px;top:180px;width:600px}
+#s9 .board{position:absolute;left:720px;top:190px;width:800px;padding:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cell{padding:16px 0 14px;border-radius:var(--r-nest);background:#0a0a0a;border:1px solid var(--line);text-align:center;perspective:400px}
+.cell .code{display:flex;justify-content:center;gap:6px}
+.fl{display:inline-grid;place-items:center;width:46px;height:62px;border-radius:var(--r-sm);background:#1c1c1c;border:1px solid #2e2e2e;font:500 36px var(--mono);color:var(--ink);position:relative}
+.fl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0a0a0a}
+.cell small{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* ---------- slide 10 ---------- */
+#s10 .copy{position:absolute;left:80px;top:230px;width:1100px}
+#s10 .lead{margin-top:32px}
+#s10 .who{position:absolute;left:80px;bottom:112px;display:flex;gap:12px}
+
+/* ---------- chrome ---------- */
+.chrome{position:absolute;left:80px;right:80px;bottom:34px;height:40px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.chrome .tt{font-size:14px;color:#737373;letter-spacing:-0.01em}
+.chrome .ctl{display:flex;align-items:center;gap:12px}
+.chrome .cnt{font:500 14px var(--mono);color:var(--muted);min-width:64px;text-align:right}
+.nb{all:unset;cursor:pointer;width:40px;height:40px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background-color var(--dur-fast) var(--ease-out),transform var(--dur-instant) var(--ease-out)}
+.nb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nb:active{transform:scale(.95)}
+.nb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.nb:hover{background:#262626}}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#171717;z-index:5}
+.prog i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transition:transform 420ms var(--ease-out)}
+
+@media (prefers-reduced-motion:reduce){
+  .live i{animation:none}
+  .prog i,.tile.hot .bar i{transition-duration:.01ms}
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite">
+
+<!-- 1. Титул -->
+<section class="slide" id="s1" aria-label="Титул">
+  <div class="bgw"><div class="bg apron"></div><div class="scrim"></div></div>
+  <svg class="arc" viewBox="0 0 1600 900" aria-hidden="true">
+    <path id="arcBase" class="base" d="M60 740 C600 800 1000 640 1540 120"/>
+    <path id="arcTrace" class="trace" d="M60 740 C600 800 1000 640 1540 120"/>
+    <circle class="pt" cx="60" cy="740" r="9"/>
+    <circle id="endPt" class="pt" cx="1540" cy="120" r="9"/>
+    <circle id="endRing" class="ring" cx="1540" cy="120" r="9"/>
+    <text class="lbl" x="84" y="724">TAS</text>
+    <g id="plane"><g transform="translate(-26 -26) scale(2.17)"><path fill="currentColor" d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></g></g>
+  </svg>
+  <div class="copy">
+    <span class="badge" data-in>Istiqbolli Kadrlar × ClientCo</span>
+    <h1 class="display"><span class="ln"><span>Платформа найма</span></span><span class="ln"><span>для аэропортов</span></span><span class="ln"><span>Узбекистана</span></span></h1>
+    <p class="lead" data-in>Сайт вакансий, тест с прокторингом и HR-панель в одной системе.</p>
+  </div>
+</section>
+
+<!-- 2. Путь кандидата -->
+<section class="slide" id="s2" aria-label="Путь кандидата">
+  <div class="bgw"><div class="bg terminal"></div><div class="scrim"></div></div>
+  <h2 data-in>Весь путь кандидата в одной системе</h2>
+  <div class="pipe">
+    <div class="rail"><i></i><b></b></div>
+    <div class="steps">
+      <div class="card step"><span class="n">01</span><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div><h3>Вакансия</h3><p>Сайт на русском и узбекском. Кандидат находит вакансию и откликается.</p></div>
+      <div class="card step"><span class="n">02</span><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div><h3>Тест</h3><p>Прокторинг: камера, микрофон, взгляд, строгий режим.</p></div>
+      <div class="card step"><span class="n">03</span><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></div><h3>Оценка</h3><p>Знания и психологический портрет по методикам Центра.</p></div>
+      <div class="card step"><span class="n">04</span><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Рейтинг</h3><p>Баллы по темам и общий рейтинг кандидатов по вакансии.</p></div>
+      <div class="card step"><span class="n">05</span><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><h3>Решение</h3><p>HR открывает досье, сравнивает кандидатов и решает.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Сайт вакансий -->
+<section class="slide" id="s3" aria-label="Сайт вакансий">
+  <div class="bgw"><div class="bg runway"></div><div class="scrim"></div></div>
+  <div class="left">
+    <h2 data-in>Сайт вакансий на трёх языках</h2>
+    <ul class="pts">
+      <li data-in>Русский, узбекский латиницей и кириллицей</li>
+      <li data-in>Вакансия сама задаёт, какие тесты пройдёт кандидат</li>
+      <li data-in>Тексты вакансий HR вносит в панели</li>
+    </ul>
+  </div>
+  <div class="card win" id="win3">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">tia-careers.pages.dev</div>
+      <div class="seg" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">RU</button><button data-l="uz" aria-pressed="false">UZ</button><button data-l="cy" aria-pressed="false">ЎЗ</button></div>
+    </div>
+    <div class="site">
+      <div class="top"><span class="brand">ClientCo</span></div>
+      <h4 data-t="h">Вакансии</h4>
+      <div class="search" data-t="s">Поиск вакансии</div>
+      <div class="vrow sel"><span data-t="r0">Оператор</span><span class="btn" data-t="b">Откликнуться</span></div>
+      <div class="vrow"><span data-t="r1">Сотрудник офиса</span><svg class="ico go" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div class="vrow"><span data-t="r2">Сотрудник сервиса</span><svg class="ico go" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div class="vrow"><span data-t="r3">Специалист по безопасности</span><svg class="ico go" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+      <div class="vrow"><span data-t="r4">Инспектор перронного контроля</span><svg class="ico go" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Прокторинг -->
+<section class="slide" id="s4" aria-label="Прокторинг">
+  <div class="bgw"><div class="bg apron"></div><div class="scrim"></div></div>
+  <div class="left">
+    <h2 data-in>Тест проходит под прокторингом</h2>
+    <div class="checks">
+      <div class="chk" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div><div><b>Камера</b><span>Виртуальные камеры и застывший кадр не проходят</span></div></div>
+      <div class="chk" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div><div><b>Микрофон</b><span>Проверка уровня звука, виртуальные микрофоны не проходят</span></div></div>
+      <div class="chk" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></div><div><b>Взгляд</b><span>Уход взгляда с экрана записывается как событие</span></div></div>
+      <div class="chk" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg></div><div><b>Вкладка</b><span>Уход со страницы в строгом режиме завершает тест</span></div></div>
+    </div>
+  </div>
+  <div class="card mon">
+    <div class="view" id="view4">
+      <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+      <div class="tgt"></div><div class="scan"></div>
+      <span class="live tag"><i></i>LIVE</span>
+    </div>
+    <div class="log" id="log4">
+      <div><span class="t">09:41:02</span><span>Камера подключена</span></div>
+      <div><span class="t">09:41:04</span><span>Микрофон: уровень в норме</span></div>
+      <div><span class="t">09:47:31</span><span>Взгляд ушёл с экрана</span></div>
+      <div class="err"><span class="t">09:52:18</span><span>Вкладка скрыта, тест завершён</span></div>
+    </div>
+    <p class="cap">Пример журнала событий в карточке кандидата</p>
+  </div>
+</section>
+
+<!-- 5. Комплексная оценка -->
+<section class="slide" id="s5" aria-label="Комплексная оценка">
+  <div class="bgw"><div class="bg takeoff"></div><div class="scrim"></div></div>
+  <h2 data-in>Восемь тестов подряд дают полную картину кандидата</h2>
+  <div class="grid" id="grid5">
+    <div class="card tile"><div class="n"><span>01</span><span class="badge soft">Знания</span></div><div><h3>История Узбекистана</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>02</span><span class="badge soft">Знания</span></div><div><h3>Английский язык</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>03</span><span class="badge soft">Портрет</span></div><div><h3>Логика и анализ</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>04</span><span class="badge soft">Портрет</span></div><div><h3>Матрицы Равена</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>05</span><span class="badge soft">Портрет</span></div><div><h3>Стрессоустойчивость</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>06</span><span class="badge soft">Портрет</span></div><div><h3>Социально-коммуникативная адаптивность</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>07</span><span class="badge soft">Портрет</span></div><div><h3>Стили принятия решений</h3><div class="bar"><i></i></div></div></div>
+    <div class="card tile"><div class="n"><span>08</span><span class="badge soft">Портрет</span></div><div><h3>Эмоциональный интеллект</h3><div class="bar"><i></i></div></div></div>
+  </div>
+  <div class="note" data-in><span><b>Знания:</b><span> результат и PDF получает кандидат</span></span><span><b>Портрет:</b><span> психологическую часть видит только HR</span></span></div>
+</section>
+
+<!-- 6. HR-панель -->
+<section class="slide" id="s6" aria-label="HR-панель">
+  <div class="bgw"><div class="bg terminal"></div><div class="scrim"></div></div>
+  <h2 data-in>HR видит рейтинг и досье в одной панели</h2>
+  <div class="card app" id="app6">
+    <div class="side">
+      <div class="logo">ClientCo</div>
+      <div class="it on">Главная</div><div class="it">Кандидаты</div><div class="it">Вакансии</div><div class="it">Анализ</div><div class="it">Жалобы</div><div class="it">Журнал</div>
+    </div>
+    <div class="main">
+      <div class="hd"><b>Рейтинг кандидатов</b><span class="badge soft">Демо-данные</span></div>
+      <div class="trow h"><span>Кандидат</span><span>Знания</span><span>Этап</span></div>
+      <div class="trow"><span>Кандидат 01, оператор</span><div class="sc"><div class="bar"><i data-w="86"></i></div><em>86%</em></div><span class="badge soft">Решение</span></div>
+      <div class="trow"><span>Кандидат 02, офис</span><div class="sc"><div class="bar"><i data-w="78"></i></div><em>78%</em></div><span class="badge soft">Интервью</span></div>
+      <div class="trow"><span>Кандидат 03, сервис</span><div class="sc"><div class="bar"><i data-w="71"></i></div><em>71%</em></div><span class="badge soft">Интервью</span></div>
+      <div class="trow"><span>Кандидат 04, безопасность</span><div class="sc"><div class="bar"><i data-w="64"></i></div><em>64%</em></div><span class="badge soft">Тест</span></div>
+      <div class="trow"><span>Кандидат 05, перрон</span><div class="sc"><div class="bar"><i data-w="59"></i></div><em>59%</em></div><span class="badge soft">Тест</span></div>
+    </div>
+    <div class="right">
+      <h4>Компетенции кандидата 01</h4>
+      <div class="cmp"><div><span>Логика</span><span class="num">88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="cmp"><div><span>Стрессоустойчивость</span><span class="num">74%</span></div><div class="bar"><i data-w="74"></i></div></div>
+      <div class="cmp"><div><span>Адаптивность</span><span class="num">81%</span></div><div class="bar"><i data-w="81"></i></div></div>
+      <div class="cmp"><div><span>Английский</span><span class="num">69%</span></div><div class="bar"><i data-w="69"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Контроль и безопасность -->
+<section class="slide" id="s7" aria-label="Контроль и безопасность">
+  <div class="bgw"><div class="bg runway"></div><div class="scrim"></div></div>
+  <h2 data-in>Каждое действие записано, данные под защитой</h2>
+  <div class="g">
+    <div class="card fc" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div><div><h3>Журнал действий HR</h3><p>Каждое действие в панели записывается с именем сотрудника.</p></div></div>
+    <div class="card fc" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><div><h3>Аудит безопасности</h3><p>Найдено три дефекта, все исправлены и проверены автотестами.</p></div></div>
+    <div class="card fc" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></div><div><h3>Ключ ответов на сервере</h3><p>Верные ответы не уходят в браузер кандидата.</p></div></div>
+    <div class="card fc" data-in><div class="ic"><svg class="ico" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></div><div><h3>Серверы заказчика</h3><p>Платформу можно полностью перенести на свои серверы.</p></div></div>
+  </div>
+</section>
+
+<!-- 8. Тарифы -->
+<section class="slide" id="s8" aria-label="Тарифы">
+  <div class="bgw"><div class="bg takeoff"></div><div class="scrim"></div></div>
+  <h2 data-in>Три тарифа: от тестов до полного центра оценки</h2>
+  <div class="tar">
+    <div class="card plan">
+      <div class="nm">Basic</div><div class="pr">По договору</div><div class="sep"></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Тесты знаний с прокторингом</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>HR-панель: кандидаты, вакансии, рейтинг</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>PDF-досье и выгрузка CSV</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Видеогид на русском и узбекском</span></li>
+      </ul>
+    </div>
+    <div class="card plan">
+      <div class="nm">Standard</div><div class="pr">По договору</div><div class="sep"></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Всё из Basic</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Психологический портрет, 4 методики</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Комплексная оценка до 8 тестов</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Журнал действий HR и помощник ИИ в тесте</span></li>
+      </ul>
+    </div>
+    <div class="card plan pro">
+      <div class="nm">Premium <span class="badge">Рекомендуем</span></div><div class="pr">По договору</div><div class="sep"></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Всё из Standard</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Личный кабинет кандидата через ONEID</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Перенос на серверы заказчика</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Онлайн-центр оценки и оценка сотрудников</span></li>
+        <li><svg viewBox="0 0 24 24"><path class="tk" d="M20 6 9 17l-5-5"/></svg><span>Интеграция с кадровой системой</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Филиалы -->
+<section class="slide" id="s9" aria-label="Подключение аэропортов">
+  <div class="bgw"><div class="bg apron"></div><div class="scrim"></div></div>
+  <div class="left">
+    <h2 data-in>Новые аэропорты подключаются без новой платформы</h2>
+    <ul class="pts">
+      <li data-in>Подключение новых филиалов по одному договору</li>
+      <li data-in>Свой бренд: логотип, домен, письма</li>
+      <li data-in>Отчёты для руководства и доступ по API</li>
+    </ul>
+  </div>
+  <div class="card board" id="board9" role="img" aria-label="Примеры аэропортов: Ташкент, Самарканд, Бухара, Ургенч, Наманган, Фергана, Навои, Нукус">
+    <div class="cell"><div class="code" data-c="TAS"></div><small>Ташкент</small></div>
+    <div class="cell"><div class="code" data-c="SKD"></div><small>Самарканд</small></div>
+    <div class="cell"><div class="code" data-c="BHK"></div><small>Бухара</small></div>
+    <div class="cell"><div class="code" data-c="UGC"></div><small>Ургенч</small></div>
+    <div class="cell"><div class="code" data-c="NMA"></div><small>Наманган</small></div>
+    <div class="cell"><div class="code" data-c="FEG"></div><small>Фергана</small></div>
+    <div class="cell"><div class="code" data-c="NVI"></div><small>Навои</small></div>
+    <div class="cell"><div class="code" data-c="NCU"></div><small>Нукус</small></div>
+  </div>
+</section>
+
+<!-- 10. Финал -->
+<section class="slide" id="s10" aria-label="Следующий шаг">
+  <div class="bgw"><div class="bg takeoff"></div><div class="scrim"></div></div>
+  <div class="copy">
+    <span class="badge solid" data-in>Следующий шаг</span>
+    <h1 class="display" style="margin-top:36px"><span class="ln"><span>Пилот на реальных</span></span><span class="ln"><span>вакансиях аэропорта</span></span></h1>
+    <p class="lead" data-in>Запускаем платформу на нескольких вакансиях и смотрим на результат вместе с HR.</p>
+  </div>
+  <div class="who" data-in><span class="badge">Istiqbolli Kadrlar</span><span class="badge">ClientCo</span></div>
+</section>
+
+<div class="chrome">
+  <span class="tt">Платформа найма ClientCo</span>
+  <div class="ctl">
+    <button class="nb" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+    <span class="cnt" id="cnt">01 / 10</span>
+    <button class="nb" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</div>
+<div class="prog"><i id="prog"></i></div>
+</main>
+
+<noscript><style>#s1{display:block}</style></noscript>
+<script src="gsap.min.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const O='power3.out', IO='power2.inOut';
+const stage=$('#stage'), slides=$$('.slide'), N=slides.length;
+let cur=-1, tl=null;
+
+function fit(){stage.style.setProperty('--s',Math.min(innerWidth/1600,innerHeight/900))}
+addEventListener('resize',fit);fit();
+
+/* ---- helpers ---- */
+const inUp=(el,tl,at=.2,step=.08)=>{const t=$$('[data-in]',el);if(t.length)tl.from(t,{y:16,opacity:0,duration:.6,ease:O,stagger:step},at)};
+
+function flyArc(tl,{trace,base,plane,at=.6,dur=2.6}){
+  const len=trace.getTotalLength(); const o={p:0};
+  const place=()=>{
+    const a=trace.getPointAtLength(o.p*len), b=trace.getPointAtLength(Math.min(len,o.p*len+2));
+    const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+    if(plane)plane.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${ang+45})`);
+    trace.style.strokeDashoffset=len*(1-o.p);
+  };
+  gsap.set(trace,{strokeDasharray:len,strokeDashoffset:len}); place();
+  tl.from(base,{opacity:0,duration:.8,ease:O},at-.2);
+  if(plane)tl.from(plane,{opacity:0,duration:.3,ease:O},at);
+  tl.to(o,{p:1,duration:dur,ease:IO,onUpdate:place},at);
+}
+
+/* ---- языки (слайд 3) ---- */
+const T={
+ ru:{h:'Вакансии',s:'Поиск вакансии',b:'Откликнуться',r:['Оператор','Сотрудник офиса','Сотрудник сервиса','Специалист по безопасности','Инспектор перронного контроля']},
+ uz:{h:'Vakansiyalar',s:'Vakansiya qidirish',b:'Ariza topshirish',r:['Operator','Ofis xodimi','Xizmat xodimi','Xavfsizlik mutaxassisi','Perron nazorati inspektori']},
+ cy:{h:'Вакансиялар',s:'Вакансия қидириш',b:'Ариза топшириш',r:['Оператор','Офис ходими','Хизмат ходими','Хавфсизлик мутахассиси','Перрон назорати инспектори']}
+};
+function setLang(l,animate=true){
+  const w=$('#win3'), d=T[l];
+  $$('[data-t]',w).forEach(e=>{const k=e.dataset.t;e.textContent=k[0]==='r'&&k.length===2?d.r[+k[1]]:d[k]});
+  $$('.seg button',w).forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  w.closest('.slide').lang=l==='ru'?'ru':'uz';
+  if(animate&&!RM.matches)gsap.fromTo($$('[data-t]',w),{opacity:0,y:6},{opacity:1,y:0,duration:.28,ease:O,stagger:.02,overwrite:true});
+}
+$$('#win3 .seg button').forEach(b=>b.addEventListener('click',()=>{if(tl)tl.kill();setLang(b.dataset.l)}));
+
+/* ---- табло (слайд 9) ---- */
+const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function buildBoard(){
+  $$('#board9 .code').forEach(c=>{c.innerHTML='';[...c.dataset.c].forEach(ch=>{const s=document.createElement('span');s.className='fl';s.textContent=ch;c.appendChild(s)})});
+}
+buildBoard();
+
+/* ---- сцены ---- */
+const scenes=[
+ /* 1 */ (el,tl)=>{
+  tl.from('#s1 .badge',{y:12,opacity:0,duration:.5,ease:O},.15)
+    .from($$('#s1 .ln>span'),{yPercent:110,duration:.95,ease:'power4.out',stagger:.1},.25)
+    .from('#s1 .lead',{y:12,opacity:0,duration:.6,ease:O},.9);
+  flyArc(tl,{trace:$('#arcTrace'),base:$('#arcBase'),plane:$('#plane'),at:.7,dur:2.8});
+  tl.fromTo('#endRing',{opacity:.8,attr:{r:9}},{opacity:0,attr:{r:40},duration:.9,ease:O},3.4);
+ },
+ /* 2 */ (el,tl)=>{
+  tl.from('#s2 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  const cards=$$('.step',el), rail=$('.rail',el), W=rail.offsetWidth;
+  tl.from('.rail i',{scaleX:0,duration:2.4,ease:'none'},.6)
+    .fromTo('.rail b',{x:0},{x:W,duration:2.4,ease:'none'},.6);
+  cards.forEach((c,i)=>{const t=.6+2.4*i/4;
+    tl.from(c,{y:26,opacity:0,duration:.55,ease:O},Math.max(.2,t-.3));
+    tl.call(()=>c.classList.add('hot'),null,t+.05);
+  });
+ },
+ /* 3 */ (el,tl)=>{
+  setLang('ru',false);
+  tl.from('#s3 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  tl.from($$('#s3 .pts li'),{y:14,opacity:0,duration:.55,ease:O,stagger:.1},.35);
+  tl.from('#win3',{y:36,opacity:0,scale:.97,duration:.8,ease:O},.25);
+  tl.from($$('#win3 .site>*, #win3 .vrow'),{y:12,opacity:0,duration:.5,ease:O,stagger:.06},.6);
+  if(!RM.matches){
+    tl.call(()=>setLang('uz'),null,2.8).call(()=>setLang('cy'),null,4.4).call(()=>setLang('ru'),null,6.0);
+  }
+ },
+ /* 4 */ (el,tl)=>{
+  tl.from('#s4 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  tl.from($$('#s4 .chk'),{x:-20,opacity:0,duration:.55,ease:O,stagger:.12},.35);
+  tl.from('#s4 .mon',{y:36,opacity:0,scale:.97,duration:.8,ease:O},.3);
+  tl.from($$('#view4 .c'),{scale:1.6,opacity:0,duration:.6,ease:O,stagger:.05},.7);
+  tl.from('#view4 .tgt',{scale:.8,opacity:0,duration:.6,ease:O},.9);
+  tl.fromTo('#view4 .scan',{y:0,opacity:0},{y:262,opacity:.5,duration:1.8,ease:IO},1.1)
+    .to('#view4 .scan',{opacity:0,duration:.3},2.8);
+  const rows=$$('#log4 div');
+  rows.forEach((r,i)=>tl.from(r,{y:10,opacity:0,duration:.45,ease:O},1.4+i*.55));
+  tl.from('#s4 .cap',{opacity:0,duration:.4},3.4);
+ },
+ /* 5 */ (el,tl)=>{
+  tl.from('#s5 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  const tiles=$$('.tile',el);
+  tl.from(tiles,{y:24,opacity:0,duration:.5,ease:O,stagger:.07},.35);
+  tiles.forEach((t,i)=>tl.call(()=>t.classList.add('hot'),null,1.0+i*.32));
+  tl.from('#s5 .note',{y:14,opacity:0,duration:.6,ease:O},3.5);
+ },
+ /* 6 */ (el,tl)=>{
+  tl.from('#s6 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  tl.from('#app6',{y:36,opacity:0,scale:.98,duration:.8,ease:O},.25);
+  tl.from($$('#app6 .side .it'),{x:-12,opacity:0,duration:.45,ease:O,stagger:.05},.6);
+  tl.from($$('#app6 .trow'),{y:10,opacity:0,duration:.45,ease:O,stagger:.08},.7);
+  $$('#app6 [data-w]').forEach((b,i)=>tl.fromTo(b,{scaleX:0},{scaleX:b.dataset.w/100,duration:.9,ease:O},1.0+i*.07));
+ },
+ /* 7 */ (el,tl)=>{
+  tl.from('#s7 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  tl.from($$('#s7 .fc'),{y:28,opacity:0,duration:.6,ease:O,stagger:.12},.4);
+  tl.from($$('#s7 .fc .ic'),{scale:.6,opacity:0,duration:.5,ease:'back.out(1.6)',stagger:.12},.55);
+ },
+ /* 8 */ (el,tl)=>{
+  tl.from('#s8 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  const p=$$('.plan',el);
+  tl.from(p,{y:44,opacity:0,duration:.7,ease:O,stagger:.14},.35);
+  p.forEach((c,i)=>{
+    tl.from($$('li',c),{x:-10,opacity:0,duration:.4,ease:O,stagger:.09},.8+i*.14);
+    tl.fromTo($$('.tk',c),{strokeDashoffset:24},{strokeDashoffset:0,duration:.4,ease:O,stagger:.09},.9+i*.14);
+  });
+  tl.from('.plan.pro .badge',{scale:.8,opacity:0,duration:.4,ease:'back.out(2)'},1.3);
+ },
+ /* 9 */ (el,tl)=>{
+  tl.from('#s9 h2',{y:16,opacity:0,duration:.6,ease:O},.1);
+  tl.from($$('#s9 .pts li'),{y:14,opacity:0,duration:.55,ease:O,stagger:.1},.35);
+  tl.from('#board9',{y:36,opacity:0,duration:.7,ease:O},.25);
+  $$('#board9 .cell').forEach((cell,ci)=>{
+    $$('.fl',cell).forEach((b,j)=>{
+      const fin=b.textContent, f={v:0}, at=.7+ci*.12+j*.06;
+      tl.from(b,{opacity:0,duration:.01},at);
+      tl.to(f,{v:1,duration:.7+j*.15,ease:'none',onUpdate(){
+        const st=Math.floor(f.v*8);
+        b.textContent=f.v>=1?fin:LET[(fin.charCodeAt(0)-65+(8-st)*5+26)%26];
+      },onComplete(){b.textContent=fin}},at);
+      tl.fromTo(b,{rotationX:-70},{rotationX:0,duration:.35,ease:O},at+.7+j*.15);
+    });
+    tl.from($('small',cell),{opacity:0,duration:.4},1.3+ci*.12);
+  });
+ },
+ /* 10 */ (el,tl)=>{
+  tl.from('#s10 .badge',{y:12,opacity:0,duration:.5,ease:O},.15)
+    .from($$('#s10 .ln>span'),{yPercent:110,duration:.95,ease:'power4.out',stagger:.1},.25)
+    .from('#s10 .lead',{y:12,opacity:0,duration:.6,ease:O},.8)
+    .from('#s10 .who',{y:12,opacity:0,duration:.6,ease:O},1.0);
+ }
+];
+
+/* ---- навигация ---- */
+function update(){
+  $('#cnt').textContent=String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+  $('#prog').style.transform='scaleX('+((cur+1)/N)+')';
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===N-1;
+  $('#prev').style.opacity=cur===0?.4:1;$('#next').style.opacity=cur===N-1?.4:1;
+}
+function go(n,push=true){
+  n=Math.max(0,Math.min(N-1,n)); if(n===cur)return;
+  const dir=n>cur?1:-1, prev=slides[cur];
+  if(tl){tl.kill();tl=null}
+  if(prev){gsap.killTweensOf(prev);gsap.to(prev,{opacity:0,x:-40*dir,duration:.2,ease:'power2.in',onComplete:()=>{prev.classList.remove('on');gsap.set(prev,{clearProps:'all'})}})}
+  cur=n; const el=slides[n];
+  gsap.killTweensOf(el);
+  gsap.set($$('*',el),{clearProps:'all'});
+  $$('.hot',el).forEach(e=>e.classList.remove('hot'));
+  el.classList.add('on');
+  buildBoard();
+  tl=gsap.timeline();
+  tl.fromTo(el,{opacity:0,x:60*dir},{opacity:1,x:0,duration:.45,ease:O},0);
+  tl.from($('.bg',el),{scale:1.12,duration:6,ease:'power2.out'},0).from($('.scrim',el),{opacity:0,duration:.8},0);
+  scenes[n](el,tl);
+  if(RM.matches)tl.progress(1);
+  update();
+  if(push)try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+}
+window.__seek=t=>{slides.forEach(x=>{if(x!==slides[cur])gsap.getTweensOf(x).forEach(w=>w.progress(1))});if(tl){tl.pause();tl.time(t)}};
+const next=()=>go(cur+1), prevS=()=>go(cur-1);
+$('#next').addEventListener('click',next);$('#prev').addEventListener('click',prevS);
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prevS()}
+  else if(k==='Home'){go(0)} else if(k==='End'){go(N-1)}
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+});
+let sx=null;
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)dx<0?next():prevS();sx=null});
+const start=parseInt(location.hash.slice(1))||1;
+go(start-1,false);
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,false));
+})();
+</script>
+</body>
+</html>

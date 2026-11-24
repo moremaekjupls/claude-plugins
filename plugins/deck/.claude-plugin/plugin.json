@@ -1,0 +1,5 @@
+{
+  "name": "deck",
+  "version": "0.1.0",
+  "description": "Анимированные презентации: HTML на GSAP и редактируемый PPTX"
+}

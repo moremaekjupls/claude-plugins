@@ -1,0 +1,9 @@
+{
+  "name": "stats-plus",
+  "version": "0.1.0",
+  "description": "Панель /pulse: реальные токены, стоимость и активность по всем сессиям Claude Code",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Хондамир Бегматов"
+  }
+}

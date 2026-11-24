@@ -1,0 +1,1 @@
+{ "name": "token-calendar", "version": "0.1.0", "description": "Календарь расхода токенов по дням за 3 месяца и средние за день, неделю и месяц", "types": "./types/index.d.ts" }

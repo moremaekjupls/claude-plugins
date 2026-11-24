@@ -1,0 +1,63 @@
+{
+  "name": "damir-skills",
+  "owner": {
+    "name": "Damir"
+  },
+  "plugins": [
+    {
+      "name": "video",
+      "source": "./plugins/video",
+      "description": "Видео в Remotion: make-better-video, motionmaxxing, remotion-best-practices, remotion-qa, video-shotcraft"
+    },
+    {
+      "name": "design-motion",
+      "source": "./plugins/design-motion",
+      "description": "Дизайн интерфейсов и анимация: apple-design, emil-design-eng, choreograph, game-feel, refero-design и др."
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Разработка: predeploy-check, verify-setup, unslop-check, leanrea, find-skills"
+    },
+    {
+      "name": "replica",
+      "source": "./plugins/replica",
+      "description": "Replica: разбор приложения, сравнение клона с оригиналом, анализ отзывов"
+    },
+    {
+      "name": "higgsfield",
+      "source": "./plugins/higgsfield",
+      "description": "Генерация изображений, видео и 3D через Higgsfield (нужен MCP и аккаунт)"
+    },
+    {
+      "name": "blender",
+      "source": "./plugins/blender",
+      "description": "Сборка 3D-ассета в Blender по референс-картинке"
+    },
+    {
+      "name": "deck",
+      "source": "./plugins/deck",
+      "description": "Анимированные презентации: HTML на GSAP и редактируемый PPTX"
+    },
+    {
+      "name": "token-calendar",
+      "source": "./plugins/token-calendar",
+      "description": "Календарь расхода токенов за 3 месяца"
+    },
+    {
+      "name": "slate-theme",
+      "source": "./plugins/slate-theme",
+      "description": "Тёмная тема: слейт и оранжевый акцент"
+    },
+    {
+      "name": "limits-band",
+      "source": "./plugins/limits-band",
+      "description": "Лимиты Claude над полем ввода"
+    },
+    {
+      "name": "stats-plus",
+      "source": "./plugins/stats-plus",
+      "description": "Панель /pulse: токены, стоимость и активность"
+    }
+  ]
+}

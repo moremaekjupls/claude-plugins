@@ -1,0 +1,1 @@
+{ "name": "limits-band", "version": "0.1.0", "description": "Лимиты Claude (5 часов, неделя) и токены сессии над полем ввода", "types": "./types/index.d.ts" }
